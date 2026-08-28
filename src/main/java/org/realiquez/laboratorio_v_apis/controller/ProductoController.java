@@ -25,49 +25,62 @@ public class ProductoController {
     private final List<Producto> productos = new ArrayList<>();
     private Long siguienteId = 1L;
 
+    //evitar literales duplicados
+    private static final String MSG = "mensaje";
+    private static final String STATUS = "status";
+    private static final String PRODUCTO = "producto";
+    private static final String PRODUCTOS = "productos";
+    private static final String DATO = "dato";
+    private static final String DATOS = "datos";
+    private static final String TOTAL = "total";
+
     // cargar datos iniciales al arrancar
     public ProductoController() {
         productos.add(new Producto(siguienteId++, "Laptop", 7799.99, "Electronica"));
         productos.add(new Producto(siguienteId++, "iPhone", 13500.99, "Electronica"));
+        productos.add(new Producto(siguienteId++, "Pasta Colgate", 35.50, "Higiene"));
+        productos.add(new Producto(siguienteId++, "Hidravida", 25.25, "Salud"));
+        productos.add(new Producto(siguienteId++, "Fanta Naranja", 13.99, "Bebidas"));
     }
 
     @GetMapping
-    public ResponseEntity<?> obtenerTodos() {
+    public ResponseEntity<Map<String, Object>> obtenerTodos() {
         return ResponseEntity.ok(
                 Map.of(
-                        "mensaje", "Productos obtenidos correctamente",
-                        "total", productos.size(),
-                        "datos", productos));
+                        MSG, "Productos obtenidos correctamente",
+                        STATUS, 200,
+                        TOTAL, productos.size(),
+                        DATOS, productos));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<?> obtenerPorId(@PathVariable Long id) {
+    public ResponseEntity<Map<String, Object>> obtenerPorId(@PathVariable Long id) {
         Optional<Producto> producto = productos.stream().filter(p -> p.getId().equals(id)).findFirst();
 
         if (producto.isPresent()) {
             return ResponseEntity.ok(
                     Map.of(
-                            "mensaje", "Producto encontrado",
-                            "status", 200,
-                            "dato", producto));
+                            MSG, "Producto encontrado",
+                            STATUS, 200,
+                            DATO, producto));
         } else {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
                     Map.of(
-                            "mensaje", "Producto no encontrado",
-                            "status", 404));
+                            MSG, "Producto no encontrado",
+                            STATUS, 404));
         }
     }
 
     @PostMapping
-    public ResponseEntity<?> crearProducto(@RequestBody Producto nuevoProducto) {
+    public ResponseEntity<Map<String, Object>> crearProducto(@RequestBody Producto nuevoProducto) {
         // validacion simple
         if (nuevoProducto.getNombre() == null || nuevoProducto.getNombre().isBlank()
                 || nuevoProducto.getPrecio() == null || nuevoProducto.getPrecio() <= 0
                 || nuevoProducto.getCategoria() == null || nuevoProducto.getCategoria().isBlank()) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(
                     Map.of(
-                            "mensaje", "Formulario mal ingresado, intente de nuevo.",
-                            "status", 400));
+                            MSG, "Formulario mal ingresado, intente de nuevo.",
+                            STATUS, 400));
         }
 
         // validar producto duplicado
@@ -76,8 +89,8 @@ public class ProductoController {
         if (duplicado.isPresent()) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body(
                     Map.of(
-                            "mensaje", "Ya existe un producto con ese nombre",
-                            "status", 409));
+                            MSG, "Ya existe un producto con ese nombre",
+                            STATUS, 409));
         }
 
         nuevoProducto.setId(siguienteId++);
@@ -85,22 +98,22 @@ public class ProductoController {
 
         return ResponseEntity.status(HttpStatus.CREATED).body(
                 Map.of(
-                        "mensaje", "producto agregado correctamente.",
-                        "status", 201,
-                        "producto", nuevoProducto,
-                        "productos", productos));
+                        MSG, "producto agregado correctamente.",
+                        STATUS, 201,
+                        PRODUCTO, nuevoProducto,
+                        PRODUCTOS, productos));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> actualizar(@PathVariable Long id, @RequestBody Producto productoActualizado) {
+    public ResponseEntity<Map<String, Object>> actualizar(@PathVariable Long id, @RequestBody Producto productoActualizado) {
         Optional<Producto> existente = productos.stream().filter(p -> p.getId().equals(id)).findFirst();
 
         // validar si existe el id
         if (existente.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
                     Map.of(
-                            "mensaje", "Producto con id " + id + " no encontrado.",
-                            "status", 404));
+                            MSG, "Producto con id " + id + " no encontrado.",
+                            STATUS, 404));
         }
 
         // validacion breve de datos
@@ -109,8 +122,8 @@ public class ProductoController {
                 || productoActualizado.getCategoria() == null || productoActualizado.getCategoria().isBlank()) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(
                     Map.of(
-                            "mensaje", "Formulario mal ingresado, intente de nuevo.",
-                            "status", 400));
+                            MSG, "Formulario mal ingresado, intente de nuevo.",
+                            STATUS, 400));
         }
 
         // validar producto duplicado
@@ -119,8 +132,8 @@ public class ProductoController {
         if (duplicado.isPresent()) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body(
                     Map.of(
-                            "mensaje", "Ya existe un producto con ese nombre",
-                            "status", 409));
+                            MSG, "Ya existe un producto con ese nombre",
+                            STATUS, 409));
         }
 
         Producto prod = existente.get();
@@ -130,22 +143,22 @@ public class ProductoController {
 
         return ResponseEntity.ok(
                 Map.of(
-                        "mensaje", "Producto actualizado correctamente",
-                        "status", 200,
-                        "producto", prod));
+                        MSG, "Producto actualizado correctamente",
+                        STATUS, 200,
+                        PRODUCTO, prod));
 
     }
 
     @PatchMapping("/{id}")
-    public ResponseEntity<?> actualizarParcial(@PathVariable Long id, @RequestBody Producto cambios) {
+    public ResponseEntity<Map<String, Object>> actualizarParcial(@PathVariable Long id, @RequestBody Producto cambios) {
         Optional<Producto> existente = productos.stream().filter(p -> p.getId().equals(id)).findFirst();
 
         // validar si existe el id
         if (existente.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
                     Map.of(
-                            "mensaje", "Producto con id " + id + " no encontrado.",
-                            "status", 404));
+                            MSG, "Producto con id " + id + " no encontrado.",
+                            STATUS, 404));
         }
 
         Producto producto = existente.get();
@@ -154,8 +167,8 @@ public class ProductoController {
         if (cambios.getNombre() != null) {
             if (cambios.getNombre().isBlank()) {
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of(
-                        "mensaje", "El campo nombre no puede estar vacio.",
-                        "status", 400));
+                        MSG, "El campo nombre no puede estar vacio.",
+                        STATUS, 400));
             }
             producto.setNombre(cambios.getNombre());
         }
@@ -163,8 +176,8 @@ public class ProductoController {
         if (cambios.getCategoria() != null) {
             if (cambios.getCategoria().isBlank()) {
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of(
-                        "mensaje", "El campo categoria no puede estar vacio.",
-                        "status", 400));
+                        MSG, "El campo categoria no puede estar vacio.",
+                        STATUS, 400));
             }
             producto.setCategoria(cambios.getCategoria());
         }
@@ -172,36 +185,36 @@ public class ProductoController {
         if (cambios.getPrecio() != null) {
             if (cambios.getPrecio() <= 0) {
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of(
-                        "mensaje", "El precio asignado debe ser mayor a 0.00",
-                        "status", 400));
+                        MSG, "El precio asignado debe ser mayor a 0.00",
+                        STATUS, 400));
             }
             producto.setPrecio(cambios.getPrecio());
         }
 
         return ResponseEntity.ok(Map.of(
-                "mensaje", "Producto actualizado parcialmente",
-                "status", 200,
-                "producto", producto));
+                MSG, "Producto actualizado parcialmente",
+                STATUS, 200,
+                PRODUCTO, producto));
 
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> eliminar(@PathVariable Long id) {
+    public ResponseEntity<Map<String, Object>> eliminar(@PathVariable Long id) {
         Optional<Producto> prodFind = productos.stream().filter(p -> p.getId().equals(id)).findFirst();
 
         // validar si existe el id
         if (prodFind.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
                     Map.of(
-                            "mensaje", "Producto con id " + id + " no encontrado.",
-                            "status", 404));
+                            MSG, "Producto con id " + id + " no encontrado.",
+                            STATUS, 404));
         }
 
         productos.remove(prodFind.get());
         return ResponseEntity.ok(Map.of(
-            "mensaje","Producto eliminado correctamente.",
-            "status", 200,
-            "producto", prodFind.get()
+            MSG,"Producto eliminado correctamente.",
+            STATUS, 200,
+            PRODUCTO, prodFind.get()
         ));
 
     }
