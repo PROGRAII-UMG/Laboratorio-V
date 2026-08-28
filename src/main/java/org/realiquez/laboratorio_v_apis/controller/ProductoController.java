@@ -29,7 +29,7 @@ public class ProductoController {
     private static final String MSG = "mensaje";
     private static final String STATUS = "status";
     private static final String PRODUCTO = "producto";
-    private static final String PRODUCTOS = "productos";
+    private static final String PRODUCTOSS = "productos";
     private static final String DATO = "dato";
     private static final String DATOS = "datos";
     private static final String TOTAL = "total";
@@ -101,7 +101,7 @@ public class ProductoController {
                         MSG, "producto agregado correctamente.",
                         STATUS, 201,
                         PRODUCTO, nuevoProducto,
-                        PRODUCTOS, productos));
+                        PRODUCTOSS, productos));
     }
 
     @PutMapping("/{id}")
