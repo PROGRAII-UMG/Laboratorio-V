@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import org.apache.catalina.connector.Response;
 //importar el modelo estudiante
 import org.realiquez.laboratorio_v_apis.model.Estudiante;
 
@@ -17,7 +16,6 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -49,10 +47,6 @@ public class EstudianteController {
     // helpers reutilizables
     private Optional<Estudiante> buscarPorId(Long id) {
         return estudiantes.stream().filter(e -> e.getId().equals(id)).findFirst();
-    }
-
-    private boolean existeId(Long id) {
-        return estudiantes.stream().anyMatch(e -> e.getId().equals(id));
     }
 
     private boolean datosInvalidos(Estudiante e) {
@@ -142,7 +136,7 @@ public class EstudianteController {
         // validar si existe el estudiante con id para actualizar
         if(existente.isEmpty()){
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of(
-                MSG, "Estudiante con ID ingresado no existe",
+                MSG, "Estudiante ingresado no existe",
                 STATUS, 404
             ));
         }
