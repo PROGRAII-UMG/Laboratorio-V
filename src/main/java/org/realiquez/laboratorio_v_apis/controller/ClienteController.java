@@ -20,7 +20,7 @@ import java.util.Optional;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api/clientes")
+@RequestMapping("/api/v1/clientes")
 public class ClienteController {
     private final List<Cliente> clientes = new ArrayList<>();
     private Long siguienteId = 1L;

@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/vehiculos")
+@RequestMapping("/api/v1/vehiculos")
 public class VehiculoController {
     private final List<Vehiculo> vehiculos = new ArrayList<>();
     private Long siguienteId = 1L;

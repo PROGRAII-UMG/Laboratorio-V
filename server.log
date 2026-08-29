@@ -446,3 +446,16 @@ Unconditional classes:
 2026-08-28T22:54:35.236-06:00 DEBUG 21880 --- [laboratorio-v-apis] [nio-8080-exec-1] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
 2026-08-28T22:54:35.238-06:00 DEBUG 21880 --- [laboratorio-v-apis] [nio-8080-exec-1] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{mensaje=Tareas obtenidas correctamente, total=5, datos=[org.realiquez.laboratorio_v_apis.model.Tare (truncated)...]
 2026-08-28T22:54:35.367-06:00 DEBUG 21880 --- [laboratorio-v-apis] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  22:47 min
+[INFO] Finished at: 2026-08-28T23:16:50-06:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.springframework.boot:spring-boot-maven-plugin:4.1.1:run (default-cli) on project laboratorio-v-apis: Process terminated with exit code: 1 -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
